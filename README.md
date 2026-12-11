@@ -117,7 +117,7 @@
 
 * `data/` の CSV 27本は、2026-06-19 に作ったあと変わっていない（`git log -1 -- data/<ファイル>.csv` がすべて 2026-06-19）。表ごとの出典のページと、原典と照合した記録は無い（札の比べる相手の5指標は、上の「比べる相手の出典」に資料とページがある）。
 * 「要介護認定者数（`hino_care_certification.csv`）」のファイルは無い（上の収録データ一覧では「掲載予定」）。
-* 決算分析指数（`hino_finance_index.csv`）の経常収支比率と将来負担比率（令和4〜6年度）は、同じ日野町データポータルの「予算と決算 町の財政」（[hino-zaisei](https://github.com/kken78/hino-zaisei)）の財政指標（財政状況資料集。平成27〜令和6年度）と重なる。材料の hino-town-docs の `data/struct/zaisei-shihyo.tsv` の値と同じ。
+* 決算分析指数（`hino_finance_index.csv`）の経常収支比率と将来負担比率（令和4〜6年度）は、同じ日野町データポータルの「予算と決算 町の財政」（[hino-zaisei](https://github.com/kken78/hino-zaisei)）の財政指標（財政状況資料集。平成27〜令和6年度）と重なる。材料の hino-town-docs の `data/struct/zaisei-shihyo.tsv` の値と同じ。札「経常収支比率」と「決算分析指数」の画面に、そのページの「財政指標と予算の規模」へのリンクを置いている（2026-12-12。docs/koshin.md 5）。
 * 原典の「統計でわかる！日野のすがた2025」は、[hino-town-docs](https://github.com/kken78/hino-town-docs) の台帳にも資料 `tokei-r6-sugata` としてある。このリポジトリは hino-town-docs を読んでいない。
 
 ## データの直しと追加の記録（プロトタイプ第2版）
