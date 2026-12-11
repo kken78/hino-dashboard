@@ -540,6 +540,7 @@
                 period: `${d[0]['年度']}〜${lat['年度']}`, series: d.map(r => parseInt(r['乗降客数'])) });
         });
 
+        // 財政指標の推移と比較は「予算と決算 町の財政」にある（docs/koshin.md 5 の案1。2026-12-12 依頼者の了承）
         parseKPI('hino_finance_index.csv', d => {
             if (d.length < 2) return;
             const lat = d[d.length-1], prv = d[d.length-2];
@@ -554,7 +555,7 @@
             }
             updateKPICard('kpi-fin', {
                 src: `「統計でわかる！日野のすがた2025」・${lat['年度']}`, value: fmt(lat['経常収支比率'], 1),
-                rows, notes, period: `${d[0]['年度']}〜${lat['年度']}`, series: d.map(r => parseFloat(r['経常収支比率'])) });
+                rows, notes: notes + `<p>平成27年度からの推移と将来負担比率などほかの財政指標は、${ZAISEI_LINK}にあります。</p>`, period: `${d[0]['年度']}〜${lat['年度']}`, series: d.map(r => parseFloat(r['経常収支比率'])) });
         });
     }
 
@@ -582,6 +583,7 @@
         });
     }
 
+    const ZAISEI_LINK = '<a href="https://kken78.github.io/hino-zaisei/#zaisei">予算と決算 町の財政の「財政指標と予算の規模」</a>';
     function handleRoute() {
         const hash = window.location.hash.substring(1);
         if (hash && dashConfig[hash]) showDashboard(hash);
@@ -600,6 +602,7 @@
         const conf = dashConfig[key];
         document.getElementById('dashTitle').innerText = conf.title;
         document.getElementById('dashDesc').innerText = conf.desc;
+        if (key === 'finance_index') document.getElementById('dashDesc').insertAdjacentHTML('beforeend', `<br>平成27年度からの推移と、全国・県・類似団体との比較は、${ZAISEI_LINK}にあります。`);
         document.getElementById('dashSelector').value = key;
         document.getElementById('downloadBtn').href = `data/${conf.file}`;
         Papa.parse(CSV[conf.file], { header: true, skipEmptyLines: true, complete: r => conf.render(r.data) });
